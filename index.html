@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RECO1020 Final Drill</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool: calm, exact, exam-focused
+   IDEA a planning-office drill sheet: OZP zoning colours mark the five strands of the course
+   PICTURE the live question card, large, beside an 18-cell lecture mastery grid
+   COLOUR stone ground, black ink, brick red accent, white panels; zoning tints per strand
+   TYPE Schibsted Grotesk throughout, weight contrast
+   LAYOUT laptop: card left 2/3, mastery + controls right; phone: card, then grid, then controls */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#111,#eeebe6);--mute:light-dark(#5b5650,#a7a199);--panel:light-dark(#fff,#221f1c);--line:light-dark(#cfcac2,#3a3531);--brick:light-dark(#c8371e,#ff6a4d);--ok:light-dark(#2f7a3a,#6fcf7d);--bad:light-dark(#c8371e,#ff6a4d);--soft:light-dark(#f4f1ec,#2a2623);
+--g1:light-dark(#e3b35a,#b8893a);--g2:light-dark(#d98a7a,#b5675a);--g3:light-dark(#8fb2d9,#5f84ad);--g4:light-dark(#b9a3d6,#8c74ad);--g5:light-dark(#86b77a,#5f8f55)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+header{background:var(--ink);color:var(--bg)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;padding-block:14px}
+header h1{font-size:22px;line-height:1.1;margin:0;font-weight:800;letter-spacing:-.02em}
+header .cd{font-size:15px;opacity:.85}
+header .cd b{color:var(--brick)}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav a{color:inherit;text-decoration:none;padding:9px 14px;border-radius:6px;font-weight:500;font-size:15px;min-height:40px;display:inline-flex;align-items:center}
+nav a[aria-current=page]{background:var(--brick);color:#fff}
+nav a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+main{padding-block:clamp(20px,3vw,40px)}
+section[hidden]{display:none}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+h3{font-size:20px;line-height:1.2;margin:28px 0 8px}
+.lead{color:var(--mute);max-width:70ch;margin:0 0 20px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:10px 16px;min-height:44px}
+button:hover{border-color:var(--ink)}
+button.pri{background:var(--brick);border-color:var(--brick);color:#fff;font-weight:700}
+.drill{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(18px,3vw,36px);min-height:460px;display:flex;flex-direction:column}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--mute);margin-bottom:16px}
+.tag{display:inline-block;padding:3px 10px;border-radius:99px;font-weight:700;font-size:13px;color:#111}
+.star{color:var(--brick);font-weight:700}
+.q{font-size:clamp(20px,2.4vw,26px);line-height:1.3;font-weight:500;margin:0 0 22px;text-wrap:pretty}
+.opts{display:grid;gap:10px}
+.opts button{text-align:left;padding:12px 16px;display:flex;gap:12px;align-items:flex-start;font-size:17px}
+.opts button .k{font-weight:800;color:var(--mute);flex:none;width:1.2em}
+.opts button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--panel))}
+.opts button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--panel))}
+.opts button:disabled{cursor:default;color:var(--ink)}
+.tfrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tfrow button{font-size:20px;font-weight:700;min-height:64px;justify-content:center}
+input[type=text],textarea{font:inherit;font-size:16px;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink)}
+textarea{min-height:140px;resize:vertical}
+.fb{margin-top:18px;padding:14px 16px;border-radius:8px;background:var(--soft);border-left:4px solid var(--line)}
+.fb.ok{border-left-color:var(--ok)}.fb.no{border-left-color:var(--bad)}
+.fb b.v{display:block;font-size:17px;margin-bottom:4px}
+.fb ul{margin:6px 0 0;padding-left:20px}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:20px}
+.act[hidden]{display:none}
+.side{display:grid;gap:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.panel h4{margin:0 0 10px;font-size:16px}
+.grid18{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.cell{position:relative;border:1px solid var(--line);border-radius:6px;padding:6px 4px 14px;font-size:13px;font-weight:700;text-align:center;min-height:52px;background:var(--soft);overflow:hidden;cursor:pointer;color:var(--ink)}
+.cell .bar{position:absolute;left:0;bottom:0;height:6px;background:var(--brick)}
+.cell .z{position:absolute;inset:0 0 auto 0;height:5px}
+.cell.on{outline:2px solid var(--ink);outline-offset:1px}
+.cell small{display:block;font-weight:500;color:var(--mute);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.stats b{display:block;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
+.stats span{font-size:13px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:40px;padding:6px 12px;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.keys{font-size:13px;color:var(--mute)}
+.essay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:28px;align-items:start}
+.skel{position:sticky;top:16px}
+.skel ol{margin:0;padding-left:22px}
+.skel li{margin-bottom:10px}
+.skel li b{color:var(--brick)}
+.prompt{font-size:clamp(20px,2.2vw,24px);line-height:1.35;font-weight:500;border-left:5px solid var(--brick);padding:6px 0 6px 18px;margin:0 0 24px;max-width:60ch}
+.model p{max-width:70ch;margin:0 0 14px}
+.model h4{margin:22px 0 6px;font-size:17px}
+.model mark{background:color-mix(in srgb,var(--g1) 45%,transparent);color:inherit;padding:0 2px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:700}
+.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.lec{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;border-top:6px solid var(--z)}
+.lec h4{margin:0 0 6px;font-size:16px;line-height:1.3}
+.lec ul{margin:0;padding-left:18px;font-size:15px}
+.lec li{margin-bottom:3px}
+.lec .trap{margin-top:8px;font-size:14px;color:var(--brick);font-weight:500}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:20px}
+.day{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.day h3{margin:0 0 12px}
+.slot{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.slot .t{font-weight:800;font-size:18px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.slot p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:24px}
+.why div{border-top:3px solid var(--ink);padding-top:10px}
+.why b{display:block;margin-bottom:4px}
+.note{font-size:14px;color:var(--mute)}
+@media(max-width:860px){.drill,.essay{grid-template-columns:minmax(0,1fr)}.skel{position:static}.card{min-height:0}}
+@media(max-width:600px){nav{margin-left:0;width:100%}nav a{flex:1;justify-content:center;padding:8px 6px}.grid18{grid-template-columns:repeat(6,minmax(0,1fr))}.cell small{display:none}table{font-size:13px}th,td{padding:6px 4px}}
+.sync{font-size:14px;font-weight:500;color:var(--ok);margin:12px 0 0}
+@media(hover:none){.kb{display:none}}
+@media(max-width:600px){header .wrap{padding-block:10px;gap:6px}header h1{font-size:19px}header .cd{font-size:14px}main{padding-block:14px}
+.card{padding:16px;border-radius:10px}.meta{margin-bottom:10px;font-size:13px}.q{font-size:19px;margin-bottom:16px}
+.opts button{font-size:16px;padding:12px 14px;min-height:52px}.tfrow button{min-height:60px}
+.act{position:sticky;bottom:0;background:var(--panel);padding:12px 0 calc(12px + env(safe-area-inset-bottom));margin-inline:0}
+.act button{flex:1;min-height:50px}
+.side{gap:12px}.panel{padding:14px}.cell{min-height:44px;font-size:12px}.chips button{flex:1 1 auto}
+.prompt{font-size:18px}.essay{gap:16px}h2{font-size:26px}}
+@media(prefers-reduced-motion:no-preference){.card{transition:transform .18s ease}.card.flip{transform:translateY(4px)}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>RECO1020 Final Drill</h1>
+<span class="cd" id="cd">Final exam: <b>Wed 9 Dec 2026</b></span>
+<nav id="nav">
+<a href="#drill">題庫練習</a><a href="#essay">論文</a><a href="#sheet">速記表</a><a href="#plan">兩天計劃</a>
+</nav>
+</div></header>
+
+<main class="wrap">
+
+<section id="v-drill">
+<div class="drill">
+<div>
+<div class="card" id="card"></div>
+<p class="sync" id="sync" role="status"></p>
+<p class="keys">答錯的題目會在 3 題後再出現，直到答對為止。<span class="kb">快捷鍵：T / F 判斷是非 · 1–4 選答案 · Enter 下一題。</span></p>
+</div>
+<div class="side">
+<div class="panel">
+<h4>各課掌握度（按一格只練那一課）</h4>
+<div class="grid18" id="g18"></div>
+<div class="legend">
+<span><i style="background:var(--g1)"></i>市場與建築管制</span><span><i style="background:var(--g2)"></i>房屋與土地供應</span><span><i style="background:var(--g3)"></i>城市規劃</span><span><i style="background:var(--g4)"></i>地政、估值、測量</span><span><i style="background:var(--g5)"></i>文物保育</span>
+</div>
+</div>
+<div class="panel">
+<div class="stats">
+<div><b id="s-done">0</b><span>本次已答</span></div>
+<div><b id="s-acc">–</b><span>正確率</span></div>
+<div><b id="s-left">0</b><span>本輪餘下</span></div>
+</div>
+</div>
+<div class="panel">
+<h4>出題範圍</h4>
+<div class="chips" id="modes">
+<button data-m="all" aria-pressed="true">全部（交錯）</button>
+<button data-m="new">L11–18 未考過</button>
+<button data-m="quiz">★ 10月小測原題</button>
+<button data-m="miss">只練答錯過的</button>
+<button data-m="sa">論述短答</button>
+</div>
+<div class="chips" style="margin-top:12px"><button id="reset">清除所有進度</button></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="v-essay" hidden>
+<h2>論文：三個角度 × 三個真實例子</h2>
+<p class="lead">先背左邊的骨架（關鍵字鏈），再讀一次右邊範文。考試時按骨架展開，每段用 PEEL：Point 論點 → Evidence 例子 → Explain 連結講義概念 → Link 回扣題目。</p>
+<p class="prompt">“The conservation of built heritage enhances the economic potential of new development rather than conflicting with progress.” Support this statement from three angles with three real examples.</p>
+<div class="essay">
+<div class="skel">
+<div class="panel">
+<h4>骨架：考前默寫這 6 行</h4>
+<ol>
+<li><b>Thesis</b>：conservation = managing change, not zero-sum → 3 angles</li>
+<li><b>Economic value</b>：heritage = scarce, heterogeneous asset → price premium & spillover (L1) → adaptive reuse (L15) → <u>Tai Kwun</u> (+PMQ)</li>
+<li><b>Development rights</b>：owner's loss = RDV − EUV; Art.105 + Grade ≠ DM → preservation cum development: bonus PR / land swap / OU zoning → <u>Hotel 1936</u> PR 9 → 10.23 (+King Yin Lei, Nam Koo Terrace)</li>
+<li><b>District regeneration</b>：point → line → plane; TPR sending → receiving, ≤30% relaxation, ≥700 m², planning gains (PG 43A) → <u>URA Yau Mong / Flower Market</u></li>
+<li><b>Rebuttal</b>：420,000-unit target? capacity relocated not lost; conflict comes from late identification (Sham Shui Po reservoir 2020) → early HIA</li>
+<li><b>Conclude</b>：progress = conservation + development, tools make it pay</li>
+</ol>
+</div>
+<div class="panel" style="margin-top:16px">
+<h4>默寫測試：不看骨架寫出來，再對照</h4>
+<label for="recall" class="note">寫完按「對照」，逐行檢查漏了哪個例子或數字。</label>
+<textarea id="recall" placeholder="Thesis: ..."></textarea>
+<div class="act"><button class="pri" id="cmp">對照</button><button id="clr">清空</button></div>
+<div id="cmpout"></div>
+</div>
+</div>
+<div class="model">
+<h4>Introduction</h4>
+<p>Hong Kong's land scarcity makes it tempting to see every historic building as a lost site for housing or offices. However, conservation is best understood as <mark>“managing change”</mark> to a significant place rather than freezing it (L16), so the relationship between heritage and development is <mark>not a zero-sum game</mark>. When conservation is built into planning and land-administration tools, it raises the economic potential of new development in three ways: it <b>creates distinctive economic value</b> that new uses can capture; it can be <b>converted into development rights</b> through a “preservation cum development” approach; and it <b>guides and catalyses district-wide regeneration</b>. Tai Kwun, Hotel 1936 and the URA's Yau Mong district renewal illustrate each angle.</p>
+
+<h4>Angle 1 — Economic: heritage as an income-generating asset</h4>
+<p>Real estate is a <mark>heterogeneous product in an imperfect market</mark> (L1), so uniqueness commands a premium. Historic fabric cannot be reproduced; research cited in Lecture 1 on Auckland's heritage areas found a <mark>price premium and a positive spillover effect</mark> on surrounding property. Through <mark>adaptive reuse</mark> (rehabilitation), the character-defining elements are kept while compatible new uses are inserted, so the building earns income instead of being a cost.</p>
+<p><b>Tai Kwun</b>, the former Central Police Station compound, shows this. Its declared monuments were revitalised through a partnership between the Government and the Hong Kong Jockey Club and opened in 2018. Restoration of the historic blocks was combined with rehabilitation and two new contemporary buildings for galleries and performance, plus retail and dining. The heritage setting is the attraction: it draws large numbers of visitors into Central and SoHo, which strengthens demand for nearby shops, restaurants and offices. <b>PMQ</b> (2014), the former Police Married Quarters reused as a creative-industries hub, shows the same logic. The economic value created by heritage character is therefore captured by new and surrounding development rather than lost.</p>
+
+<h4>Angle 2 — Development rights: conservation made financially viable</h4>
+<p>Conflict appears because a private owner bears the opportunity cost of keeping an old building: the gap between the <mark>redevelopment value (RDV)</mark> and the <mark>existing use value (EUV)</mark> (L10). Property rights are protected under <mark>Basic Law Article 105</mark>, and administrative <mark>grading (Grade 1–3) is not statutory protection</mark> like a Declared Monument under Cap.53, so government cannot simply forbid redevelopment. Instead it uses <mark>preservation cum development</mark>: bonus plot ratio, land exchange, transfer of plot ratio or relaxed development parameters, compensating the owner in development rights rather than cash (L17).</p>
+<p><b>Hotel 1936</b> at 179 Prince Edward Road West, a <b>Grade 3</b> building, is the clearest case. The historic front block, including its verandahs, was preserved, while a new hotel was built behind it. Through planning approval the plot ratio rose from <mark>9 on the OZP to about 10.23</mark>, and the project received its occupation permit in 2019. The owner gained extra floor area and a distinctive brand; the public kept the heritage. Similar tools worked elsewhere: <b>King Yin Lei</b> was saved by a <mark>non-in-situ land swap</mark> (proposed monument 2007, declared 2008), and at <b>Nam Koo Terrace</b> (Grade 1) an <mark>s.12A rezoning</mark> to an OU zone allowed residential development with the historic building preserved under a 35 mPD height limit. Lecture 17 notes that the Hotel 1936 bonus did not fully offset the extra cost of supporting the façade on a narrow site, but this shows the incentive must be calibrated, not that conservation and progress are opposed.</p>
+
+<h4>Angle 3 — Planning: conservation steers district-wide regeneration</h4>
+<p>Conservation now works from <mark>point to line to plane</mark> (L18): from single buildings to character streets and whole neighbourhoods. Deciding what to keep also decides where to densify. <mark>Transfer of plot ratio (TPR)</mark> shifts development potential that cannot be used on an old or historic <mark>sending site</mark> to a <mark>receiving site</mark> suited to higher density, in exchange for <mark>planning gains</mark> such as open space, walkability and community facilities. Under <mark>TPB PG No.43A (2026)</mark>, the receiving site's PR/GFA may be relaxed by <mark>up to 30%</mark> and it must have at least <mark>700 m²</mark> of private land. This matches the “swopping” strategy for increasing development capacity (L12).</p>
+<p>The <b>URA Yau Mong District Study</b> applies this as <mark>planning-led, district-based</mark> renewal. The Flower Market and Fa Yuen Street character streets are kept, while the Mong Kok East Nullah Road urban waterway node and the Sai Yee Street/Flower Market Road Development Scheme Plan use sending and receiving sites to move plot ratio and create new open space. Development capacity is relocated rather than lost, and the district's heritage character becomes a selling point for the new development.</p>
+
+<h4>Counter-argument and rebuttal</h4>
+<p>Critics argue that conservation sterilises land when the government targets <mark>420,000 housing units over ten years</mark> (L12). Yet heritage sites are tiny compared with the main supply sources such as the Northern Metropolis and brownfield sites, and with TPR the floor area is moved, not deleted. Real conflict usually comes from <b>late identification</b> of heritage, as in the 2020 partial demolition of the ex-Sham Shui Po Service Reservoir. A <mark>Heritage Impact Assessment</mark> at the start of a project (required for government capital works within 50 m of a heritage site) avoids such costly delays.</p>
+
+<h4>Conclusion</h4>
+<p>Built heritage enhances development potential when it is treated as an asset to be managed, not an obstacle. Adaptive reuse turns history into income (Tai Kwun), development incentives turn conservation into saleable rights (Hotel 1936), and planning tools such as TPR turn character areas into the framework for wider renewal (Yau Mong). The real question is not conservation versus progress, but whether the tools are designed well enough to let both happen.</p>
+
+<h3>如果題目換了方向，怎樣改用同一套材料</h3>
+<div class="scroll"><table>
+<thead><tr><th>可能題目</th><th>怎樣調整</th></tr></thead>
+<tbody>
+<tr><td>Conservation and development are in conflict. Discuss.</td><td>先承認衝突（業權 Art.105、Grade ≠ DM、Hotel 1936 成本、Sham Shui Po reservoir），再用三角度說明工具可化解；結論取平衡立場。</td></tr>
+<tr><td>Evaluate HK's planning tools for conservation.</td><td>角度 2、3 作主體：OZP / s.12A / OU zoning（Nam Koo）、TPR PG 43A、HKPSG Ch.10/11、public participation（Arnstein：consultation = tokenism）。</td></tr>
+<tr><td>Assess HK's conservation mechanism / incentives.</td><td>用 L17 框架：assessment criteria → Cap.53 vs grading → agencies (AMO/AAB/CHO) → incentives by ownership（R-Scheme vs FAS 最高 HK$6M vs bonus PR / land swap）→ HIA。</td></tr>
+<tr><td>Adaptive reuse is the best intervention. Discuss.</td><td>L15：preservation / restoration / rehabilitation 三方向；Tai Kwun、PMQ、Central Market；minimal intervention、reversibility、authenticity 作評價準則。</td></tr>
+</tbody></table></div>
+<p class="note">考場時間建議：計劃 5 分鐘（寫骨架）→ 寫作 30 分鐘（每個角度約 8 分鐘）→ 檢查 5 分鐘。例子與數字全部來自 L1、L10、L12、L15–18 講義；Tai Kwun 由賽馬會合作活化、PMQ 原為已婚警察宿舍屬一般公開資料。</p>
+</div>
+</div>
+</section>
+
+<section id="v-sheet" hidden>
+<h2>18 課速記表</h2>
+<p class="lead">用法：讀一張卡 → 合上（或捲走）→ 用 1 分鐘把要點寫或說出來 → 再到題庫按該課的格子練習。紅字是常見陷阱。</p>
+<div class="sheet" id="sheetbox"></div>
+</section>
+
+<section id="v-plan" hidden>
+<h2>兩天計劃：每天約 5 小時，全部以自測為主</h2>
+<p class="lead">只剩兩天，最有效的不是重讀筆記，而是反覆從記憶中提取（retrieval practice），隔一段時間再測（spacing），不同課題交錯出（interleaving），並睡夠讓記憶鞏固。下面每個時段都對應這頁的一個功能。</p>
+<div class="plan">
+<div class="day">
+<h3>今天 · 12月7日（一）</h3>
+<div class="slot"><span class="t">45 分</span><div><b>冷測：題庫「全部」答 40 題</b><p>先不溫就答，錯了才看解釋。先測後學能讓之後讀的內容記得更牢，也找出真正的弱項。</p></div></div>
+<div class="slot"><span class="t">75 分</span><div><b>L11–18 逐課：速記表 → 默寫 → 該課題目</b><p>這 8 課十月小測完全沒考過，是最大風險。每課約 9 分鐘。</p></div></div>
+<div class="slot"><span class="t">10 分</span><div><b>休息，離開螢幕</b></div></div>
+<div class="slot"><span class="t">60 分</span><div><b>L1–10：「★ 10月小測原題」＋ 各課格子</b><p>原題很可能換個樣子再考，先把 40 題做到全對。</p></div></div>
+<div class="slot"><span class="t">45 分</span><div><b>論文：讀範文一次 → 默寫骨架 → 對照</b><p>重點是記住 3 個角度、3 個例子和關鍵數字，不是背全文。</p></div></div>
+<div class="slot"><span class="t">30 分</span><div><b>睡前：「只練答錯過的」</b><p>然後睡 7–8 小時，睡眠時記憶會鞏固，熬夜反而虧。</p></div></div>
+</div>
+<div class="day">
+<h3>明天 · 12月8日（二）</h3>
+<div class="slot"><span class="t">30 分</span><div><b>起床後：「只練答錯過的」</b><p>隔了一晚再測，答得出才是真記住。</p></div></div>
+<div class="slot"><span class="t">60 分</span><div><b>「論述短答」：手寫要點再對照</b><p>期末有 point-form 題。每題限 4 分鐘，寫完按顯示答案自評。</p></div></div>
+<div class="slot"><span class="t">40 分</span><div><b>限時寫論文：不看範文，手寫 35 分鐘</b><p>寫完對照範文，圈出漏掉的例子和數字。</p></div></div>
+<div class="slot"><span class="t">10 分</span><div><b>休息</b></div></div>
+<div class="slot"><span class="t">75 分</span><div><b>題庫「全部（交錯）」完整一輪</b><p>每課格子做到過半填滿。仍然空的格子，回速記表讀那一課。</p></div></div>
+<div class="slot"><span class="t">30 分</span><div><b>速記表紅字陷阱掃一次 → 默寫論文骨架</b></div></div>
+<div class="slot"><span class="t">20 分</span><div><b>睡前：「只練答錯過的」最後一次</b><p>不要通宵，準時睡。</p></div></div>
+</div>
+<div class="day">
+<h3>考試當天 · 12月9日（三）</h3>
+<div class="slot"><span class="t">15 分</span><div><b>默寫論文骨架 6 行</b><p>只寫、不重讀。</p></div></div>
+<div class="slot"><span class="t">15 分</span><div><b>數字清單過一次</b><p>420,000 / 294,000 / 126,000 · 75% · 50 年＋3% · 2 個月／3 星期／21 天／60 天 · 50 m · 30% / 700 m² · PR 9 → 10.23 · HK$6M · 8,803 / 1,444</p></div></div>
+<div class="slot"><span class="t">考場</span><div><b>120 分鐘的分配</b><p>選擇＋填空先做（約 40 分）→ 論述短答（約 35 分）→ 論文（約 40 分）→ 檢查 5 分。</p></div></div>
+</div>
+</div>
+<div class="why">
+<div><b>為甚麼不重讀筆記</b>重讀和劃重點會產生「好像識了」的錯覺；從記憶提取同樣時間，考試表現明顯較好。</div>
+<div><b>為甚麼答錯要再出</b>錯題 3 題後再出、隔晚再出，就是間隔重溫；每次「快忘記時再想起」記得最牢。</div>
+<div><b>為甚麼要交錯</b>把不同課混在一起出，練的是「分辨這題屬哪個概念」，正是考試偷換概念題要的能力。</div>
+</div>
+</section>
+
+</main>
+
+<script>
+{
+const LEC=["","Real estate market & development controls","Building control & Buildings Ordinance","Plot ratio & site coverage","GFA concessions, SBD, lighting & ventilation","Evolution of public housing design","Sustainability in public housing","Town planning in HK","Property rights & land administration","Plan-making & development management","Lease modification & premium","Planning outside HK (UK)","Land & housing supply","Land surveyor 1: cadastral & boundaries","Land surveyor 2: enforcement & resumption","Conservation interventions","Heritage conservation in HK: history","Conservation mechanism in HK","Planning tools for conservation"];
+const ZONE=[0,1,1,1,1,2,2,3,4,3,4,3,2,4,4,5,5,5,5];
+const Q=[];let S="q";
+const tf=(l,q,a,x)=>Q.push({t:"tf",l,q,a,x,s:S});
+const mc=(l,q,o,a,x)=>Q.push({t:"mc",l,q,o,a,x,s:S});
+const fi=(l,q,a,x)=>Q.push({t:"fi",l,q,a,x,s:S});
+const sa=(l,q,p)=>Q.push({t:"sa",l,q,p,s:S});
+
+/* ---------- 2026-10-06 quiz originals ---------- */
+tf(1,"A car parking space is an example of real estate.",true,"車位是可擁有、可交易的不動產權益（property rights），屬 real estate。");
+tf(4,"Green buildings produce fewer emissions, thus helping to combat climate change.",true,"L4 Sustainable Building Design 的目的之一。");
+tf(4,"The circular economy aims to minimize waste and promote sustainable use of natural resources.",true,"Circular economy 的定義。");
+tf(2,"Street shadow requirement in 1903 (i.e. 63.5°) is considered less stringent when compared to that in 1955 (i.e. 76°).",false,"角度越小越嚴格。1903 年 63.5° 比 1955 年 76° 更嚴格，所以 1955 年是放寬。");
+tf(7,"Outline Zoning Plans do not cover the entire territory of Hong Kong.",true,"例如郊野公園等地方沒有 OZP 覆蓋。");
+tf(9,"Planning control can be enforced by the Buildings Ordinance.",true,"L9：OZP 可透過 TPO、BO（BA 按 BO s16(1)(d) 拒批違反圖則的圖則）及 Lease 三條路執行。");
+tf(9,"An appellant cannot appeal against a decision by the Town Planning Appeal Board.",true,"Appeal Board 的決定在上訴制度內是 final；仍可申請 Judicial Review，但 JR 不是上訴。");
+tf(2,"The Hong Kong Government has prohibited the construction of cantilevered balconies over government land since 1974.",false,"1974 年禁止的是伸出政府土地上方的 verandahs（騎樓），不是 cantilevered balconies。偷換概念題。");
+tf(2,"For site classification, a corner site which abuts on 3 specified streets with a minimum of 60% of the boundary of the site abutting on specified streets is considered a Class C site.",true,"Class C：3 條 ≥4.5m specified streets + ≥60% 周界。Class B：2 條 + ≥40%。");
+tf(4,"The prescribed window requirement is more stringent for windows facing other buildings within the same site boundary than that facing the site boundary.",true,"Habitation：面向同地盤建築 71.5°（1 in 3），面向地界 80.5°（1 in 6）；角度越小越嚴。");
+tf(3,"In Hong Kong, failing to fully utilize the development potential of a site may be sued for professional negligence.",true,"「may be sued」：可以被告（Eric Cumine Associates v The Wharf），但該案法院認為建築師已盡 reasonable skill and care，索償失敗。");
+tf(2,"In Hong Kong, the law which required walls to be built thicker at a lower storey was enacted in 1903.",false,"牆身、地基、材料要求屬 1856 年 Buildings and Nuisances Ordinance；1903 年是 Public Health and Buildings Ordinance（街寬、樓高、63.5°）。");
+tf(5,"In 2026, the average living area per person in public housing is more than 15 sq. m.",false,"公屋人均居住面積低於 15 平方米。");
+tf(5,"Each individual flat of Hong Kong Mark I public housing estates was equipped with water supply.",false,"Mark I 徙置大廈是共用水喉、廁所；獨立廚廁是後期 Mark 的改善。");
+tf(6,"Light colour finishing materials is an example of passive design for environmental sustainability in Hong Kong public housing.",true,"淺色外牆反射熱力，屬 passive design（不靠機電設備）。");
+tf(10,"In land valuation, gross development value is greater than redevelopment value of land.",true,"RDV = GDV − 成本 − 融資 − 要求回報，所以 GDV 一定大於 RDV。");
+tf(10,"Hope value does not form part of the land premium.",false,"講義明言 Hope Value is part of the Premium：市場對未批發展權的期待，尚未向政府付款。");
+tf(8,"Privity of Estate is a legal doctrine based on the mutual or successive relationship to the same right in property and binds the parties who currently hold the physical interests in the land.",true,"Privity of estate 跟現時持有 estate 的人走；privity of contract 跟原簽約人。");
+tf(8,"A restrictive covenant is a legally binding, negative promise attached to a property that limits how an owner can use or develop their land for the benefit of neighbouring property.",true,"Restrictive covenant 的定義。");
+tf(8,"Land required for a public purpose is a ground for not extending a lease.",false,"講義：土地將用作公共用途本身不是拒絕延契的理由；要收地應用 resumption（Cap.124），兩者不同工具。");
+mc(12,"What is the approximate percentage of non-built-up area in Hong Kong?",["80%","75%","60%","30%"],1,"約 75% 非建設用地（約 40% 郊野公園），約四分之一 built-up。");
+mc(7,"Which Outline Zoning Plan is the HKU main campus located in?",["Kennedy Town and Mount Davis","Sai Ying Pun and Sheung Wan","Mid-levels West","Pok Fu Lam"],2,"主校園在 Mid-levels West OZP；Global Innovation Centre 案則在 Pok Fu Lam OZP。");
+mc(2,"What is the width of a specified street under Buildings (Planning) Regulation?",["2.1m","2.3m","4.2m","4.5m"],3,"Specified street 至少 4.5m 闊。2.3m 是 RHP 的 base／面向地界距離。");
+mc(2,"Which of the following is considered an example of non-domestic use?",["Flat","Hotel","New Territories Village House","Villa"],1,"酒店屬 non-domestic。");
+mc(7,"Which of the following areas generally has the highest residential density in density zone R1?",["Hong Kong Island","Kowloon","New Development Areas","New Territories"],0,"HKPSG 住宅密度：港島 R1 最高。");
+mc(5,"The housing problem in Europe in the 19th century was NOT caused by?",["Industrialization","Population growth","Rural-to-urban migration","Urban planning restrictions"],3,"19 世紀歐洲住屋問題源於工業化、人口增長、鄉村移入城市，不是規劃限制。");
+mc(5,"Which of the following was NOT advocated by CIAM (1928–1959)?",["Compact neighborhoods","Division amongst living, working, traffic and recreation","Garden City","Multifamily residential building"],2,"Garden City 是 Ebenezer Howard 的概念，不是 CIAM。");
+mc(5,"How many public housing estates are developed by the Housing Authority in Hong Kong?",["240","260","280","300"],0,"約 240 個。");
+mc(5,"How many people are accommodated in public housing estates in Hong Kong?",["> 1 million","> 2 million","> 3 million","> 4 million"],1,"超過 200 萬人。");
+mc(8,"Which of the following is NOT an example of non-possessory rights over land?",["Covenant","Easement","Leasehold estate","Right of way"],2,"Leasehold estate 是 possessory right；easement、covenant、right of way 屬 non-possessory。");
+fi(7,"Mr ______ Howard proposed the concept of Garden Cities in the late 19th century.",["Ebenezer"],"Ebenezer Howard → Garden City → 九龍塘。");
+fi(7,"The Town Planning Ordinance promotes the ______, safety, convenience and general welfare of the community.",["health"],"TPO 目的：health, safety, convenience and general welfare。");
+fi(7,"In Hong Kong, Development Scheme Plan prepared by ______ is deemed to be a draft plan prepared by Town Planning Board for the purposes of Cap.131.",["Urban Renewal Authority","URA"],"URA 的 DSP 視為 TPB 草圖，例：S/K3/URA5/2。");
+fi(7,"Launched in 2026, the first five-year plan for Hong Kong gives plans for developing ______ Towns in the Northern Metropolis.",["University"],"University Towns，強調教育與創新。");
+fi(10,"In lease modifications, ______ is the difference between the After RDV and the Before RDV, reflecting the unsold development potential.",["premium","land premium"],"Premium = After RDV − Before RDV。");
+fi(2,"Buildings Ordinance (Cap.123): to provide for the ______, design and construction of buildings… and regular inspections of buildings and the associated ______. (two words, separate with a comma)",["planning, repairs","planning repairs"],"BO 長名：planning, design and construction… inspections and associated repairs。");
+fi(2,"______ building means a building that is partly domestic and partly non-domestic.",["Composite"],"Composite building。");
+fi(8,"Under the 1997 Land Policy Statement, non-renewable leases may be extended for ______ years without additional premium, with annual rent of ______ per cent of rateable value. (separate with a comma)",["50, 3","50 3","50,3"],"50 年、無須補地價、年租為應課差餉租值 3%。");
+
+/* ---------- new questions L1–10 ---------- */
+S="n";
+tf(1,"The real estate market is a perfect market because property is a homogeneous product.",false,"講義：property 偏 heterogeneous，市場屬 imperfect market（資訊不對稱、交易成本高）。");
+tf(1,"Undivided shares refer to a physically demarcated part of a lot.",false,"Undivided shares 是整幅地的不可分割份額，不是切出來的實體土地。");
+mc(1,"Which is NOT one of the three sets of development control in Hong Kong?",["Buildings Ordinance (Cap.123)","Town Planning Ordinance (Cap.131)","Government lease","Antiquities and Monuments Ordinance (Cap.53)"],3,"三套並行管制：BO、TPO/OZP、Lease。Cap.53 是古蹟法定保護。");
+mc(2,"Plot ratio and site coverage fully replaced the old volumetric control in:",["1955","1962","1966","1987"],2,"1962 引入，1966 全面實施。1987 撤銷 street shadow。");
+mc(2,"For a Class B site, the open space required under the Second Schedule is not less than:",["1/2 of the roofed-over area","1/3 of the roofed-over area","1/4 of the roofed-over area","1/3 of the site area"],1,"Class A／B／C：1/2、1/3、1/4，分母是 roofed-over area，不是 site area。");
+tf(2,"The Buildings Department and the Building Authority are the same legal entity.",false,"BD 是部門；Building Authority 是 Director of Buildings 擔任的法定角色。");
+tf(3,"Plot ratio controls total floor area, while site coverage controls the proportion of the site covered by the building.",true,"PR 管總樓面容量；SC 管覆蓋比例。");
+mc(3,"A 1,000 m² site has an applicable domestic PR of 8. What is the maximum domestic GFA (before bonus)?",["800 m²","1,250 m²","8,000 m²","80,000 m²"],2,"GFA = site area × PR = 1,000 × 8。");
+mc(3,"Class A, >61 m composite building: site 1,000 m², domestic PR 8, non-domestic PR 15, actual non-domestic GFA 3,000 m². Permitted domestic GFA?",["5,000 m²","6,400 m²","8,000 m²","12,000 m²"],1,"(S×N − 非住宅 GFA) × D/N = (15,000 − 3,000) × 8/15 = 6,400。不能把兩個滿額相加。");
+fi(3,"Basic bonus domestic GFA for dedicating land = ______ × dedicated area (subject to a 20% cap on the permitted PR).",["5","five"],"5 倍，且准許住宅 PR 增幅不超過 20%。");
+tf(3,"A height limit of 170 mPD on an OZP means the building may be 170 m tall.",false,"mPD 是高於主水平基準的標高，不是由地面量起的樓高。");
+tf(3,"Clustering means freely transferring plot ratio between any two non-adjoining sites.",false,"Clustering 是同一地盤內重新分配；跨地盤是 TDR／TPR，而且有條件。");
+mc(4,"Plant rooms and private carparks are examples of which GFA concession?",["Bonus GFA","Exempted GFA","Disregarded GFA","Dedicated GFA"],2,"Bonus = public passage／street widening；Exempted = green/amenity features；Disregarded = carparks、plant rooms。");
+tf(4,"The 10% cap under APP-151 applies to all GFA concessions without exception.",false,"10% cap 只針對指明項目，mandatory plant rooms、parking、bonus GFA 等有例外。");
+fi(4,"Under B(P)R 30, the total glazing of a prescribed window must be at least 1/______ of the room's floor area.",["10","ten"],"玻璃面積 ≥ 1/10，可開啟 ≥ 1/16。");
+mc(4,"Which is NOT one of the three key elements of the Sustainable Building Design Guidelines (APP-152)?",["Building separation","Building setback","Site coverage of greenery","Bay window projection"],3,"SBD 三元素：separation、setback、greenery。");
+tf(4,"Inflated buildings and screen-wall buildings are negative effects of GFA concessions.",true,"發水樓、屏風樓：concession 令 building bulk 增大。");
+mc(5,"Which period of public housing design is associated with 'design for mechanisation' and the Harmony series?",["1960–70s","1970–80s","1980–90s","2000s"],2,"1980–90s 標準化、預製；2000s 轉向 site-specific，仍用 modular flats。");
+mc(5,"Since 2008, modular flat Type A is designed for:",["1–2 persons","2–3 persons","3–4 persons","4–5 persons"],0,"A 1–2、B 2–3、C 3–4、D 4–5 人。");
+mc(6,"Complete volumetric 3D modules with finishes and fittings, manufactured off-site and assembled on-site, describe:",["Prefabrication","MiC","DfMA","MiMEP"],1,"MiC = Modular integrated Construction。DfMA 是設計方法；MiMEP 是機電模組。");
+fi(6,"SDG 11.______ calls for protecting the world's cultural and natural heritage.",["4"],"SDG 11.1 = adequate, safe, affordable housing；11.4 = heritage。");
+tf(7,"The Explanatory Statement forms part of the statutory OZP.",false,"Plan + Notes 是法定內容；Explanatory Statement 不是。");
+tf(7,"Column 1 uses on an OZP require planning permission from the TPB.",false,"Column 1 always permitted；Column 2 才須申請。但 Column 1 不代表豁免 BO 或 Lease。");
+mc(7,"The Town Planning Ordinance (Cap.131) was enacted in:",["1922","1939","1948","1974"],1,"1939。1922 Town Planning Committee；1948 Abercrombie。");
+mc(7,"Which of the following is a non-statutory plan?",["Outline Zoning Plan","Development Permission Area Plan","Outline Development Plan","Development Scheme Plan"],2,"ODP、Layout Plan 屬行政圖則。");
+mc(7,"The executive arm of the Town Planning Board is:",["Buildings Department","Planning Department","Lands Department","Development Bureau"],1,"PlanD 是 TPB 的 executive arm。");
+mc(8,"A buyer who would have discovered a third-party interest by reasonable inspection is said to have:",["Actual notice","Constructive notice","Imputed notice","No notice"],1,"Constructive notice：合理查問本應知道。Imputed：代理人的知識歸於本人。");
+tf(8,"Judicial review re-examines the merits of a planning decision.",false,"JR 審查 legality、procedural fairness、rationality，不重新判斷 merits。");
+mc(8,"The order of the proportionality test is:",["Necessity → legitimate aim → balancing → rational connection","Legitimate aim → rational connection → necessity → balancing","Balancing → necessity → legitimate aim → rational connection","Rational connection → legitimate aim → balancing → necessity"],1,"Legitimate aim → rational connection → necessity → balancing。");
+mc(9,"After the TPB rejects an s.16 application, the applicant may apply for an s.17 review within:",["14 days","21 days","2 months","60 days"],1,"s16 → 2 個月內考慮 → 21 天內申請 s17 review → 3 個月內覆核 → 60 天內 s17B appeal。");
+mc(9,"A new or amended draft plan is exhibited for representations for:",["3 weeks","1 month","2 months","5 months"],2,"展覽 2 個月；擬議修訂供 further representations 3 星期。");
+mc(9,"An application to amend an OZP (rezoning) is made under:",["s.12A","s.16","s.16A","s.17"],0,"s12A 改圖；s16 規劃許可；s16A 修改許可；s17 覆核。");
+mc(9,"The Planning Authority under the TPO is:",["The Town Planning Board","The Director of Planning","The Director of Buildings","The Secretary for Development"],1,"Planning Authority = Director of Planning；Building Authority = Director of Buildings。");
+mc(9,"Which notice requires land to be restored to its former state by a specified date?",["Enforcement Notice","Stop Notice","Reinstatement Notice","Compliance Notice"],2,"Enforcement s23(1) 停止 UD；Stop s23(2) 停止並防止負面影響；Reinstatement s23(3) 還原；Compliance 證明已遵從。");
+tf(9,"If the TPB partially agrees to an s.12A rezoning, the subsequent s.16 layout application will be approved.",false,"Ebenezer School：s12A 部分同意，但 s16 因交通影響被拒。改劃獲批 ≠ 設計必獲許可。");
+mc(9,"After objections, the HKU Global Innovation Centre site in the Pok Fu Lam OZP was given which interim zoning?",["OU (Global Innovation Centre)","Green Belt","Undetermined (U)","G/IC"],2,"改為 U 作 stopgap；U 下發展仍須 TPB 許可。");
+mc(10,"A waiver (temporary relaxation of a lease restriction) is charged on:",["After RDV − Before RDV","The increase in market rental value during the waiver period","Full market value of the site","Existing use value"],1,"Waiver 收 waiver 期內租值增加；永久修契才收 premium。");
+tf(10,"A market value inflated by hope value can be used directly as the Before Value in premium assessment.",false,"Hope Value 屬 premium 一部分；Before Value 應是原契權利下、無 Hope Value 的 RDV。");
+mc(10,"Accommodation Value (AV) means:",["Selling price per m² of the building","Land value ÷ corresponding GFA","GDV ÷ site area","Premium ÷ site area"],1,"AV = 每單位 GFA 的土地價值。");
+mc(10,"Under 'Pay for What You Build' in the Northern Metropolis, premium is based on:",["Maximum plot ratio on the OZP","Actual built floor area and use","Site area only","Existing use value"],1,"按實際興建樓面及用途，並考慮分期付款（有條件）。");
+
+/* ---------- L11–18 ---------- */
+mc(11,"Hong Kong's planning system is best described as:",["Pure zoning, like the US","Purely discretionary, like the UK","Hybrid: zoning on OZPs plus discretionary planning permission","Lease control only"],2,"Booth (1996)：香港 = zoning + discretionary permission 的 hybrid。");
+tf(11,"The UK National Planning Policy Framework (NPPF) is a national zoning map that colours every site.",false,"NPPF 是全國政策框架，不是分區地圖。");
+fi(11,"The modern UK planning system was founded on the Town and Country Planning Act ______.",["1947"],"TCPA 1947；development = operations + material change of use，香港 TPO s1A 受其影響。");
+mc(11,"In England, Local Plans are prepared by:",["The Town Planning Board","Local Planning Authorities (LPAs)","The Planning Inspectorate","Neighbourhood forums only"],1,"LPA 擬備 policy-based Local Plans 及審批申請；Inspectorate 負責上訴／審查。");
+tf(11,"Material considerations in UK planning decisions form a fixed, closed list.",false,"可包括 privacy、overshadowing、traffic、noise、heritage 等，不是封閉清單。");
+tf(11,"Lease control alone is sufficient to manage land use in Hong Kong.",false,"契約關係無法處理社區及環境外部影響，所以需要普遍適用的 zoning 和 density control。");
+mc(12,"The 10-year housing supply target (2027/28–2036/37) is:",["42,000 units","294,000 units","420,000 units","126,000 units"],2,"總目標 420,000；公營 294,000（70%）；私營 126,000（30%）。");
+fi(12,"Of the 420,000-unit target, the public housing share is ______ units.",["294,000","294000"],"70%。公營內 PRH/GSH 176,000（60%）、其他 SSF 118,000（40%）。");
+mc(12,"Redeveloping the Anderson Road ex-quarry site is an example of which strategy to increase development capacity?",["Optimising","Swopping","Creating","Life-cycle planning"],3,"四法：Optimising（加密、SSMU）、Swopping（遷用途、TPR）、Creating（NDA、填海、棕地）、Life-cycle planning（前石礦場、堆填區）。");
+mc(12,"Transfer of plot ratio belongs to which capacity strategy?",["Optimising","Swopping","Creating","Life-cycle planning"],1,"Swopping：把發展潛力／用途搬到更合適位置。");
+mc(12,"Which Basic Law article states that land and natural resources in Hong Kong are State property managed by the HKSAR Government?",["Article 6","Article 7","Article 105","Article 120"],1,"Art.7 土地國有、特區管理；Art.6 及 Art.105 保障私有財產。");
+mc(12,"The Northern Metropolis covers roughly what share of Hong Kong's land?",["1/10","1/5","1/3","1/2"],2,"約 1/3；圖中約 70% spade-ready sites 來自北都。");
+tf(12,"A spade-ready site means land that was buildable from the start without any preparatory work.",false,"Spade-ready = 已完成規劃、收地清拆、平整及基建等，可即時動工。");
+fi(12,"Public housing density was raised by 20% in 2014 and a further ______% in 2018.",["10"],"累計 30%，例：PR 5 → 6.5。");
+mc(13,"The correct order of a Land Surveyor's work for a new lot is:",["Setting out → Boundary determination → Check siting survey","Boundary determination → Setting out → Check siting survey","Check siting survey → Setting out → Boundary determination","Boundary determination → Check siting survey → Setting out"],1,"先定界 → 放樣 → 檢查建成物有否越界。");
+mc(13,"The first step of boundary re-establishment is to:",["Adopt the latest aerial photo","Trace the root of title","Measure the existing fence","Apply the registered area"],1,"Root of Title → Intention of Grant → 收集評估證據 → 選關鍵證據 → 定 most probable boundary。");
+tf(13,"In boundary re-establishment, the most recent aerial photograph always prevails.",false,"Lot 1210 DD129 用 1963 航照是個案判斷，沒有「最新必勝」規則；較新文件不自動勝出。");
+fi(13,"The Land Survey Ordinance is Cap. ______.",["473"],"Cap.473（1995 制定、1996 實施）；Cap.128 Land Registration；Cap.124 收地；Cap.28 政府土地。");
+tf(13,"Registration under the Land Registration Ordinance (Cap.128) guarantees the accuracy of lot boundaries.",false,"登記主要提供 notice/priority，不保證地界準確。");
+mc(13,"The main historical sources for New Territories Old Schedule Lots are:",["Grant plans and lease plans","Block Government Lease and Demarcation District sheets","Lot Index Plans","Building plans"],1,"OSL：BGL + DD sheets；舊面積常以 0.01 acre 為單位。");
+tf(13,"A Lot Index Plan is conclusive evidence of a legal boundary.",false,"LIP、Land Status Plan 屬概略識別，not conclusive / subject to survey。");
+mc(14,"Unauthorised occupation of unleased government land is dealt with by LandsD under:",["Cap.28","Cap.123","Cap.124","Cap.473"],0,"Cap.28 政府土地；Cap.123 僭建；Cap.124 收地；Cap.473 測量。");
+mc(14,"Residual Approach: a lot's registered area is 1,000 m² and the measured unresumed remaining portion is 300 m². Recommended resumption area?",["300 m²","700 m²","1,000 m²","1,300 m²"],1,"Registered − remaining unresumed portion = 700。不是減整幅 measured area。");
+tf(14,"The Project Limit is the same as the lot boundary.",false,"Project Limit 是工程所需範圍；lot boundary 是業權範圍。");
+tf(14,"Paying a fine for unauthorised building works legalises those works.",false,"紅山半島 House 74：罰款約 98 萬，仍有清拆／還原令。");
+mc(14,"In land resumption, who assesses the compensation amount?",["Land Surveyor","Estate Surveyor","Project Team","Town Planning Board"],1,"Land Surveyor 負責地界及面積；Estate Surveyor 負責估值補償。");
+tf(14,"'OBS' on an aerial photo time-series means the structure did not exist at that time.",false,"OBS = Obscured（被遮擋），不是「不存在」。首次可見日期也不等於動工日期。");
+fi(14,"The Land Surveyor records affected lots and areas in the Area Schedule form SMF-______.",["0005"],"五步：Receive Project Limit → Preparation → SMF-0005 → Endorsement & Analysis → Draft Resumption Plan。");
+mc(15,"Returning a building to a documented historic state, removing later inappropriate additions, is:",["Preservation","Restoration","Rehabilitation","Relocation"],1,"Preservation 保存現狀；Restoration 按證據恢復某時期；Rehabilitation 為延續或新用途改造。");
+mc(15,"Moving Murray House to Stanley is an example of:",["Reconstruction","Replication","Relocation","Consolidation"],2,"Relocation 保留材料但影響原址及 setting。");
+mc(15,"Stabilising loose original stone or brick with suitable binding material is:",["Consolidation","Structural strengthening","Retrofit","Maintenance"],0,"Consolidation 處理材料層次；strengthening 改善承載力。");
+mc(15,"Period restoration (choosing one significant period) follows the principle of:",["Equivalence","Preference","Reversibility","Authenticity"],1,"Period = Principle of Preference；Composite = Principle of Equivalence。");
+fi(15,"CDE stands for Character-______ Elements.",["defining"],"Character-defining Elements：構成價值的具體特色。");
+tf(15,"Maximum reversibility means choosing measures that can later be removed without damaging original fabric.",true,"Minimal intervention 是盡量少動；maximum reversibility 是日後可撤回。");
+tf(16,"Conservation means keeping a place completely unchanged.",false,"Historic England：conservation = managing change。");
+fi(16,"The Antiquities and Monuments Ordinance (Cap.53) was enacted in ______.",["1976"],"1976 開始正式法定保護。");
+tf(16,"Basic Law Article 105 is the legal provision that authorises transfer of plot ratio.",false,"Art.105 保障財產權及依法徵用時的補償；TPR 是規劃工具。");
+mc(16,"King Yin Lei was preserved mainly through:",["Bonus plot ratio","Non-in-situ land swap","Compulsory sale","Financial Assistance Scheme"],1,"2007 Proposed Monument → 2008 Declared；以異地換地協調業權。");
+mc(16,"The Revitalising Historic Buildings Through Partnership Scheme (R-Scheme) was launched in:",["2001","2007","2008","2016"],2,"2008；2009 FAS 與 Conserving Central。");
+mc(16,"Which public controversy concerned the demolition of a pier in 2007?",["Central Star Ferry Pier","Queen's Pier","Lee Tung Street","Wing Lee Street"],1,"2005 Lee Tung Street、2006 Star Ferry Pier、2007 Queen's Pier、2010 Wing Lee Street。");
+mc(17,"Which is NOT one of the six heritage assessment criteria?",["Group value","Rarity","Authenticity","Market value"],3,"六項：Historical Interest、Architectural Merit、Group Value、Social Value & Local Interest、Authenticity、Rarity。");
+tf(17,"A Grade 1 historic building enjoys the same statutory protection as a Declared Monument.",false,"Grading 是行政評級；只有 Cap.53 Declared Monument 有法定保護。");
+mc(17,"Grade 2 historic buildings are of:",["Outstanding merit","Special merit","Some merit","No merit"],1,"Grade 1 outstanding、Grade 2 special、Grade 3 some merit。");
+mc(17,"The 1996–2000 territory-wide survey recorded how many buildings?",["1,444","8,803","3,677","1,776"],1,"8,803 座，其中 1,444 個再深入研究。");
+mc(17,"The maximum grant under the Financial Assistance (for Maintenance) Scheme stated in the lecture is:",["HK$1 million","HK$2 million","HK$6 million","HK$500 million"],2,"FAS 每項最高 HK$6M，有公眾開放等條件。HK$500M 是 2016 Heritage Fund 起始。");
+mc(17,"Which agency gives advisory views on monuments and grading?",["AMO","AAB","CHO","URA"],1,"AAB 諮詢；AMO 研究技術支援；CHO 政策及 R-Scheme 統籌。");
+mc(17,"For government capital works, an HIA is triggered when a heritage site is within ______ of the project site boundary.",["20 m","50 m","100 m","500 m"],1,"50 m，屬政府工程技術通告，不是所有私人工程。");
+mc(17,"Hotel 1936 (179 Prince Edward Road West) obtained an increase in plot ratio from:",["5 to 6.5","8 to 10","9 to about 10.23","10 to 12"],2,"Grade 3，保留前座、後建酒店，PR 9 → 約 10.23；bonus 未必抵銷保育成本。");
+tf(17,"Historic status exempts a building from Buildings Ordinance requirements.",false,"活化仍須符合 planning、building、lease 三套管制；BD 有 Practice Guidebook 協助。");
+mc(18,"On Arnstein's ladder, consultation belongs to:",["Non-participation","Tokenism","Citizen power","Delegated power"],1,"Non-participation（manipulation、therapy）、Tokenism（informing、consultation、placation）、Citizen power。");
+mc(18,"Under TPB PG No.43A (2026), the receiving site's PR/GFA may be relaxed by up to:",["10%","20%","30%","50%"],2,"上限 30%；RS 私人土地 ≥ 700 m²。");
+fi(18,"Under PG No.43A, the receiving site must have at least ______ m² of private land.",["700"],"700 m²。");
+mc(18,"Which can be a sending site under PG No.43A?",["A new office tower","Old residential buildings aged 50 years or more","Any Green Belt site","Country park land"],1,"SS：≥50 年住宅舊樓、未有方案的歷史建築、已超 PR 的地盤；只限九份指定舊區 OZP。");
+mc(18,"Nam Koo Terrace (Grade 1) was handled through:",["Declaration as monument","s.12A rezoning to an OU zone with the historic building preserved","Non-in-situ land swap","R-Scheme"],1,"OU (Residential Development with Historic Building Preserved)，最高 35 mPD。");
+mc(18,"HKPSG Chapter 10 covers:",["Urban design","Conservation","Transport","Housing"],1,"Ch.10 Conservation；Ch.11 Urban Design（2025 revamped）。");
+mc(18,"'Point → Line → Plane' describes conservation moving from:",["Plans to laws to policies","Single building → street → district","Grade 3 → Grade 2 → Grade 1","Survey → design → construction"],1,"保留一棟樓不等於保留整條街的生活與 setting。");
+tf(18,"In a bottom-up approach, planners act as facilitators and mediators.",true,"Top-down：planners 是 experts；bottom-up：facilitators／mediators。");
+
+/* ---------- point-form short answers ---------- */
+sa(1,"Explain the three parallel development controls in Hong Kong and why approval under one does not mean approval under the others.",["Buildings Ordinance (Cap.123): building safety, design, PR/SC under B(P)R, plans approved by the Building Authority","Town Planning Ordinance (Cap.131): land use and development intensity through OZP Notes, s.16 permission","Government lease: contractual terms (user, GFA, height); changes need lease modification and premium","They are parallel: a scheme must satisfy all applicable controls; e.g. Column 1 use on OZP still needs BO approval and lease compliance","JPN4: for plans with PR/GFA limits, planning regime is the reference, BD computes GFA"]);
+sa(10,"Why does hope value form part of the premium? Use Before RDV and market value in your answer.",["Premium = After RDV − Before RDV: payment for additional rights not yet paid for","Before RDV = value under existing lease rights only","Market value may include hope value: expectation of future approval or lower premium","Those rights have not been bought from the government, so hope value is part of the premium","Using inflated market value as Before Value would under-charge the premium"]);
+sa(9,"Outline the route from an s.16 planning application to a final appeal, with time limits.",["s.16 application → TPB considers within 2 months","Public comments in first 3 weeks","Rejected → apply for s.17 review within 21 days; full TPB reviews within 3 months","Still rejected → s.17B appeal to Town Planning Appeal Board within 60 days","Appeal Board decision final; only judicial review on legality/procedure/rationality"]);
+sa(11,"Compare the planning systems of Hong Kong and England.",["HK: hybrid – OZP zoning (certainty) plus s.16 discretion","England: discretionary planning permission, plan-led","Territorial: HK2030+ vs NPPF (policy, not a map)","Local: district OZPs vs policy-based Local Plans and Neighbourhood Plans","Governance: TPB/PlanD vs LPAs, Planning Inspectorate, Secretary of State"]);
+sa(12,"Describe four ways to increase development capacity in Hong Kong, with an example each.",["Optimising: upzoning, higher density, vertical city / SSMU","Swopping: relocate uses, transfer of plot ratio","Creating: new development areas (Northern Metropolis), reclamation, brownfield","Life-cycle planning: reuse ex-quarry (Anderson Road), ex-landfill"]);
+sa(13,"Explain the steps of boundary re-establishment for an Old Schedule Lot.",["Re-establish the original boundary, not create new rights","1. Trace root of title (BGL, DD sheet)","2. Ascertain the intention of grant (occupation vs dimensions)","3. Collect and evaluate evidence: old plans, aerial photos, features, adjoining boundaries","4. Choose the critical evidence and explain divergence","5. Re-establish the most probable boundary and record reasons (Cap.473 Code of Practice)"]);
+sa(14,"Distinguish registered, measured, remaining and recommended area in land resumption.",["Registered area: figure in old title documents","Measured plan area: modern geometric measurement of the adopted boundary","Remaining (unresumed) area: part not being resumed","Recommended resumption area: figure adopted after study for gazettal and compensation","Residual approach: registered − remaining unresumed portion (e.g. 1,000 − 300 = 700)","Area ≠ compensation money; Project Limit ≠ lot boundary"]);
+sa(15,"Distinguish preservation, restoration and rehabilitation, with an example each.",["Preservation: keep existing fabric and slow deterioration – Lei Cheng Uk Han Tomb","Restoration: return to a documented historic state – removing later additions","Rehabilitation: adapt for continued or new compatible use – PMQ, Central Market","One project can combine them – Tai Kwun","Guided by minimal intervention, maximum reversibility, authenticity"]);
+sa(17,"Distinguish a Declared Monument from a graded historic building.",["Declared Monument: statutory protection under Cap.53; site boundary; works need Antiquities Authority permit","Grading (Grade 1/2/3): administrative, by AAB; Grade 1 outstanding, 2 special, 3 some merit","Grading does not stop private redevelopment","So government uses incentives: land swap, bonus PR, TPR, FAS"]);
+sa(17,"List the six parts of a Heritage Impact Assessment report.",["Understanding the site (historical, architectural, social)","Statement of significance and CDEs","Proposed works","Impact assessment","Mitigation measures","Management plan"]);
+sa(17,"Explain incentives for conserving government-owned vs privately-owned historic buildings.",["Government-owned: R-Scheme – nominal rent (HK$1/year), capital works, initial operating support","Privately-owned: FAS / FAMS – maintenance grants up to HK$6M with conditions (public access, no demolition)","Development incentives: land swap (King Yin Lei, 23 Coombe Road – full market premium), bonus PR (CLP Clock Tower, Hotel 1936), TPR","Built Heritage Conservation Fund: HK$500M in 2016"]);
+sa(18,"Explain how transfer of plot ratio supports conservation under TPB PG No.43A.",["Moves unusable development potential from a sending site to a receiving site","Sending site: buildings ≥50 years, historic buildings, overbuilt sites in nine old-district OZPs","Receiving site: PR/GFA relaxation up to 30%, ≥700 m² private land","Must deliver planning gains: open space, GIC, walkability, air corridors","Heritage cases need conservation and management plans","Example: Mong Kok East / Flower Market DSP S/K3/URA5/2"]);
+sa(18,"Explain why public participation matters in heritage planning, using Arnstein's ladder.",["Local knowledge, user needs, community belonging, conflict resolution","Top-down (experts) vs bottom-up (planners as facilitators)","Arnstein: non-participation → tokenism (consultation) → citizen power","Consultation ≠ real decision power","Examples: TPB PG No.39 District Council consultation; Blue House"]);
+
+const SHEET=[
+[1,["Market trades property rights; property is heterogeneous, market imperfect","Supply factors: land, capital, labour, time lag, risk, law; demand: population, interest rates, stamp duty","Six parameters: class of site, site area, SC, PR, height, storeys","Three controls: BO Cap.123, TPO Cap.131, lease (Gramercy, Caine Road)","Auckland study: heritage areas show price premium and spillover"],"Undivided shares 不是實體一塊地。"],
+[2,["Shaped by safety & hygiene + social + economic concerns","1856 walls/foundations · 1903 street shadow 63.5° · 1955 Cap.123, 76° · 1962/66 PR & SC · 1974 no verandahs over govt land · 1987 shadow abolished","Class A/B/C: ≥4.5 m specified streets; B = 2 streets + 40%, C = 3 streets + 60%","Open space: 1/2, 1/3, 1/4 of roofed-over area","BD = department; BA = Director of Buildings"],"1974 禁的是 verandahs，不是 cantilevered balconies；角度越小越嚴。"],
+[3,["PR = GFA ÷ site area; SC = roofed-over area ÷ site area","Composite: domestic GFA = (S×N − non-dom GFA) × D/N",">61 m: domestic PR 8/9/10, non-domestic 15","Bonus GFA = 5 × dedicated area, ≤20% PR increase","Clustering (same site) ≠ TDR (between sites)"],"mPD 是標高不是樓高；Eric Cumine 案索償失敗。"],
+[4,["GFA (capacity), UFA (escape), SFA (sales, Cap.621)","Bonus (public passage) / Exempted (green features) / Disregarded (carparks, plant rooms)","APP-151 10% cap on specified items; APP-152 SBD: separation, setback, greenery","B(P)R 30: glazing ≥1/10, openable ≥1/16; toilets 1/10 (Reg.36)","Habitation 71.5° (same site) vs 80.5° (boundary)"],"Concession 的副作用：發水樓、屏風樓。"],
+[5,["1960–70s neighbourhood · 1970–80s Ten-year Programme & new towns · 1980–90s mechanisation (Harmony) · 2000s site-specific","Mark I: shared water and toilets → later self-contained flats","Europe 19th c: industrialisation, population growth, migration; CIAM ≠ Garden City","~240 HA estates, >2 million residents, <15 m² per person","Modular flats A 1–2, B 2–3, C 3–4, D 4–5 persons"],"Garden City 是 Ebenezer Howard。"],
+[6,["Environmental + social + economic sustainability, smart tech across life cycle","Passive design: shading, light colours, acoustic windows/balconies","Prefabrication ≠ MiC ≠ DfMA ≠ MiMEP","SDG 11.1 housing; 11.4 heritage","Smart: BIM, 4S site safety, HOST defect reporting"],"MiC 是整個 3D 模組；DfMA 是設計方法。"],
+[7,["Planning promotes health, safety, convenience, general welfare","TPO 1939; 1922 committee; 1948 Abercrombie; Garden City → Kowloon Tong","Statutory: OZP, DPA, DSP (URA), WKCD; non-statutory: ODP, LP","OZP = plan + Notes; Explanatory Statement not part","Column 1 always permitted; Column 2 needs TPB permission","PlanD = executive arm; TPB → MPC, RNTPC"],"OZP 不覆蓋全港；Column 1 不豁免 BO／Lease。"],
+[8,["Possessory (lease) vs non-possessory (easement, covenant, licence) vs security (mortgage)","Privity of contract (original parties) vs estate (current holders)","Notice: actual / constructive / imputed","Lease extension 1997 policy: 50 years, no premium, rent 3% of rateable value","JR = legality, fairness, rationality, not merits"],"公共用途不是拒絕延契理由；要收地用 Cap.124。"],
+[9,["Plan-making → applications → enforcement","Exhibition 2 months; further representations 3 weeks; CE in C approves","s12A rezoning · s16 permission · s16A amend permission · s17 review · s17B appeal","s16: 2 months → review within 21 days → 3 months → appeal within 60 days","Planning Authority = Director of Planning; Enforcement / Stop / Reinstatement notices","HKU GIC → interim U zoning; Ebenezer: s12A yes, s16 no"],"TPO s16 ≠ BO s16(1)(d)。"],
+[10,["Lease modification (permanent) vs waiver (temporary, rental increase)","RDV = GDV − costs − finance − return","Premium = After RDV − Before RDV","Hope value is part of the premium; inflated market value ≠ Before Value","AV = land value ÷ GFA","Standard rates for pre-1987 industrial buildings; Pay for What You Build"],"GDV > RDV；EUV 可以高於 RDV。"],
+[11,["Comparative approach; policy transferability","HK = hybrid (zoning + discretion); UK = discretionary; US = zoning","TCPA 1947; development = operations + material change of use","NPPF = national policy, not map; LPA prepares Local Plans; Neighbourhood Plans","Material considerations: privacy, light, traffic, noise, heritage (open list)"],"NPPF ≠ OZP；LPA ≠ TPB。"],
+[12,["Basic Law Art.7 land is State property; Art.6 protects private property","~75% non-built-up, ~40% country parks","Northern Metropolis ~1/3 of land; ~70% spade-ready sites","Optimising / Swopping / Creating / Life-cycle planning","Target 420,000: public 294,000 (70%), private 126,000 (30%)","Density +20% (2014) +10% (2018); reception sites for estate redevelopment"],"420,000 不是 42,000；70:30 與 60:40 不要混。"],
+[13,["Cadastral survey: define, demarcate, measure, map, re-establish boundaries","New lot: determination → setting out → check siting survey","NG lots (urban) vs Old Schedule Lots (NT: BGL + DD sheets)","Re-establishment: root of title → intention of grant → evidence → critical evidence → most probable boundary","Cap.128 registration ≠ boundary guarantee; Cap.473 Land Survey Ordinance; LIP not conclusive"],"較新的文件或航照不會自動勝出。"],
+[14,["Cap.28 government land vs Cap.123 UBW","Redhill Peninsula: fines ≠ legalisation","Expert witness: independent; OBS = obscured","Resumption: Project Limit → preparation → SMF-0005 → analysis → Draft Resumption Plan","Registered / measured / remaining / recommended area","Residual approach: registered − unresumed remaining (1,000 − 300 = 700)"],"Lot 764：不能 23.58 − 124；Estate Surveyor 才定補償。"],
+[15,["Identify significance & CDEs → threats → condition → plan → intervention","Preservation / Restoration / Rehabilitation","Maintenance, stabilisation, consolidation, strengthening, reassembly, replication, reconstruction, relocation, retrofit","Minimal intervention, maximum reversibility, authenticity","Period restoration (preference) vs composite (equivalence)"],"Tai Kwun 同時用多種方法，不能歸入單一類。"],
+[16,["Conservation = managing change; not zero-sum","1976 Cap.53; KCR clock tower DM 1990","2005 Lee Tung St · 2006 Star Ferry · 2007 Queen's Pier · 2010 Wing Lee St","Art.105 property rights (not TPR)","King Yin Lei land swap 2007–08; 2008 R-Scheme; 2009 FAS, Conserving Central","2016 Tai Kwun Block 4 collapse; 2020 Sham Shui Po reservoir"],"Art.105 是財產權，不是 TPR 依據。"],
+[17,["System: criteria, law, grading, agencies, planning, regulations, incentives, budget, HIA","8,803 surveyed → 1,444 studied","Six criteria: historical, architectural, group, social & local, authenticity, rarity","Cap.53 proposed/declared monument vs Grade 1/2/3 (administrative)","AMO / AAB / CHO (2008) / ACBHC / URA","R-Scheme (govt) vs FAS ≤ HK$6M (private); land swap, bonus PR, TPR","HIA: 50 m for capital works; six-part report","Hotel 1936: Grade 3, PR 9 → 10.23"],"Grade 1 ≠ Declared Monument；歷史身份不豁免建築規管。"],
+[18,["Participation: top-down vs bottom-up; Arnstein ladder","HKPSG Ch.10 conservation, Ch.11 urban design; setting","Point → line → plane","Nam Koo Terrace: s.12A → OU, 35 mPD","OU(MU) PG 42 vs OU(Business)","TPR PG 43A: SS in 9 old OZPs, RS ≤30% relaxation, ≥700 m², planning gains","URA Yau Mong: planning-led, district-based"],"Consultation ≠ citizen power；35 mPD 不是 35 m 樓高。"]
+];
+
+const KEY="reco1020-v1";
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){st={}}
+function setSync(t){const e=document.getElementById("sync");if(e)e.textContent=t}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));setSync("✓ 進度已自動儲存在這部裝置")}catch(e){setSync("這個瀏覽器不允許儲存（例如無痕模式），關掉後進度會消失")}};
+function initSave(){
+  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+  const n=Object.keys(st).length;
+  setSync(n?"✓ 已載入上次進度（"+n+" 題有紀錄），會自動儲存":"作答後進度會自動儲存在這部裝置");
+}
+const hash=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return "q"+(h>>>0).toString(36)};
+Q.forEach(q=>q.id=hash(q.q));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const zc=l=>`var(--g${ZONE[l]})`;
+
+let mode="all",lec=0,deck=[],cur=null,answered=false,done=0,right=0;
+const rec=id=>st[id]||(st[id]={b:0,n:0,w:0});
+function pool(){
+  return Q.filter(q=>{
+    if(lec)return q.l===lec;
+    if(mode==="new")return q.l>=11&&q.t!=="sa";
+    if(mode==="quiz")return q.s==="q";
+    if(mode==="miss")return (st[q.id]?.w||0)>0&&(st[q.id]?.b||0)<3;
+    if(mode==="sa")return q.t==="sa";
+    return q.t!=="sa";
+  });
+}
+function build(){
+  const p=pool().map(q=>({q,r:(st[q.id]?.b||0)*10+Math.random()*12})).sort((a,b)=>a.r-b.r).map(o=>o.q);
+  deck=[];const rest=p.slice();
+  while(rest.length){let i=rest.findIndex(q=>!deck.length||q.l!==deck[deck.length-1].l);if(i<0)i=0;deck.push(rest.splice(i,1)[0])}
+  next();
+}
+function next(){cur=deck.shift()||null;answered=false;render();stats()}
+function grade(ok){
+  if(answered)return;answered=true;done++;
+  const r=rec(cur.id);r.n++;
+  if(ok){right++;r.b=Math.min(4,r.b+1)}else{r.w++;r.b=0;deck.splice(Math.min(3,deck.length),0,cur)}
+  save();grid();stats();
+}
+function norm(s){return String(s).toLowerCase().replace(/[^a-z0-9]/g,"")}
+function head(q){
+  const ty={tf:"True / False",mc:"Multiple choice",fi:"Fill in the blank",sa:"Point-form answer"}[q.t];
+  return `<div class="meta"><span class="tag" style="background:${zc(q.l)}">L${q.l}</span><span>${esc(LEC[q.l])}</span><span>· ${ty}</span>${q.s==="q"?'<span class="star">★ 10月小測原題</span>':""}</div><p class="q">${esc(q.q)}</p>`;
+}
+function render(){
+  const c=document.getElementById("card");
+  c.classList.add("flip");setTimeout(()=>c.classList.remove("flip"),180);
+  if(!cur){
+    const msg=mode==="miss"&&!lec?"目前沒有未掌握的錯題。":"這一輪完成了。";
+    c.innerHTML=`<p class="q">${msg}</p><p class="lead">本次答了 ${done} 題，正確 ${right} 題。再來一輪時，曾答錯的題目會排在前面。</p><div class="act"><button class="pri" id="again">再來一輪</button></div>`;
+    document.getElementById("again").onclick=build;return;
+  }
+  const q=cur;let body="";
+  if(q.t==="tf")body=`<div class="tfrow opts"><button data-v="1"><span class="k">T</span>True</button><button data-v="0"><span class="k">F</span>False</button></div>`;
+  if(q.t==="mc")body=`<div class="opts">${q.o.map((o,i)=>`<button data-v="${i}"><span class="k">${"ABCD"[i]}</span><span>${esc(o)}</span></button>`).join("")}</div>`;
+  if(q.t==="fi")body=`<form id="ff"><label for="fin" class="note">輸入答案後按 Enter</label><input type="text" id="fin" autocomplete="off" autocapitalize="off" spellcheck="false"></form>`;
+  if(q.t==="sa")body=`<label for="san" class="note">先寫出要點（不計分，只為迫自己提取），再看答案自評。</label><textarea id="san" placeholder="• ..."></textarea><div class="act" id="sarev"><button class="pri" id="show">顯示答案</button></div>`;
+  c.innerHTML=head(q)+body+`<div id="fbx"></div><div class="act" id="nx" hidden><button class="pri" id="nbtn">下一題 →</button></div>`;
+  document.getElementById("nbtn").onclick=next;
+  c.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>pick(b));
+  const f=document.getElementById("ff");
+  if(f){const inp=document.getElementById("fin");f.onsubmit=e=>{e.preventDefault();if(answered)return next();checkFill(inp.value)};}
+  const sh=document.getElementById("show");
+  if(sh)sh.onclick=showSA;
+}
+function feedback(ok,ans,x){
+  document.getElementById("fbx").innerHTML=`<div class="fb ${ok?"ok":"no"}"><b class="v">${ok?"答對":"答錯"}${ans?"：正確答案 "+esc(ans):""}</b>${esc(x)}</div>`;
+  document.getElementById("nx").hidden=false;
+  document.getElementById("nbtn").focus({preventScroll:true});
+}
+function pick(b){
+  if(answered)return;
+  const q=cur,v=+b.dataset.v,btns=[...document.querySelectorAll(".opts button")];
+  const corr=q.t==="tf"?(q.a?1:0):q.a,ok=v===corr;
+  btns.forEach(x=>{x.disabled=true;if(+x.dataset.v===corr)x.classList.add("right")});
+  if(!ok)b.classList.add("wrong");
+  grade(ok);
+  feedback(ok,q.t==="tf"?(q.a?"True":"False"):"ABCD"[q.a]+". "+q.o[q.a],q.x);
+}
+function checkFill(v){
+  if(!v.trim())return;
+  const q=cur,ok=q.a.some(a=>norm(a)===norm(v));
+  document.getElementById("fin").disabled=true;
+  grade(ok);feedback(ok,q.a[0],q.x);
+  if(!ok){const b=document.createElement("button");b.textContent="其實我答對了（拼寫不同）";b.onclick=()=>{const r=rec(q.id);r.w=Math.max(0,r.w-1);r.b=Math.min(4,r.b+1);right++;const i=deck.indexOf(q);if(i>=0)deck.splice(i,1);save();grid();stats();b.remove()};document.getElementById("nx").prepend(b)}
+}
+function showSA(){
+  const q=cur;
+  document.getElementById("fbx").innerHTML=`<div class="fb"><b class="v">要點</b><ul>${q.p.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>`;
+  document.getElementById("sarev").innerHTML=`<button class="pri" data-g="1">大致寫到</button><button data-g="0">漏了不少</button>`;
+  document.querySelectorAll("#sarev button").forEach(b=>b.onclick=()=>{grade(b.dataset.g==="1");next()});
+}
+function grid(){
+  const g=document.getElementById("g18");let h="";
+  for(let l=1;l<=18;l++){
+    const qs=Q.filter(q=>q.l===l),m=qs.reduce((a,q)=>a+(st[q.id]?.b||0),0)/(qs.length*4);
+    h+=`<button class="cell${lec===l?" on":""}" data-l="${l}" title="${esc(LEC[l])}" aria-pressed="${lec===l}"><span class="z" style="background:${zc(l)}"></span>L${l}<small>${Math.round(m*100)}%</small><span class="bar" style="width:${Math.round(m*100)}%"></span></button>`;
+  }
+  g.innerHTML=h;
+  g.querySelectorAll(".cell").forEach(b=>b.onclick=()=>{const l=+b.dataset.l;lec=lec===l?0:l;setChips();grid();build()});
+}
+function stats(){
+  document.getElementById("s-done").textContent=done;
+  document.getElementById("s-acc").textContent=done?Math.round(right/done*100)+"%":"–";
+  document.getElementById("s-left").textContent=deck.length+(cur&&!answered?1:0);
+}
+function setChips(){document.querySelectorAll("#modes button").forEach(b=>b.setAttribute("aria-pressed",!lec&&b.dataset.m===mode))}
+document.querySelectorAll("#modes button").forEach(b=>b.onclick=()=>{mode=b.dataset.m;lec=0;setChips();grid();build()});
+let armed=false;
+document.getElementById("reset").onclick=e=>{
+  if(!armed){armed=true;e.target.textContent="再按一次確認清除";setTimeout(()=>{armed=false;e.target.textContent="清除所有進度"},3000);return}
+  st={};save();armed=false;e.target.textContent="清除所有進度";grid();build();
+};
+document.addEventListener("keydown",e=>{
+  if(document.getElementById("v-drill").hidden||!cur)return;
+  const tag=e.target.tagName;if(tag==="TEXTAREA"||(tag==="INPUT"))return;
+  const k=e.key.toLowerCase();
+  if(answered&&k==="enter"){e.preventDefault();return next()}
+  if(answered)return;
+  if(cur.t==="tf"&&(k==="t"||k==="f")){pick(document.querySelector(`.opts button[data-v="${k==="t"?1:0}"]`))}
+  if(cur.t==="mc"&&"1234".includes(k)&&k){const b=document.querySelector(`.opts button[data-v="${+k-1}"]`);if(b)pick(b)}
+});
+
+document.getElementById("sheetbox").innerHTML=SHEET.map(([l,pts,trap])=>`<div class="lec" style="--z:${zc(l)}"><h4>L${l} · ${esc(LEC[l])}</h4><ul>${pts.map(p=>`<li>${esc(p)}</li>`).join("")}</ul><p class="trap">陷阱：${esc(trap)}</p></div>`).join("");
+
+const KEYS=[["Tai Kwun",/tai\s*kwun/i],["Hotel 1936",/1936/],["Yau Mong / Flower Market",/yau\s*mong|flower/i],["managing change",/managing change/i],["price premium / spillover",/premium|spillover/i],["adaptive reuse",/adaptive|reuse/i],["RDV vs EUV",/rdv|euv/i],["Art.105 / Grade ≠ DM",/105|grade/i],["preservation cum development",/cum development/i],["PR 9 → 10.23",/10\.23/],["King Yin Lei / land swap",/king yin|swap/i],["point → line → plane",/plane/i],["TPR sending/receiving",/tpr|transfer|sending|receiving/i],["30% / 700 m²",/30\s*%|700/],["420,000 rebuttal",/420/],["HIA / Sham Shui Po",/hia|sham shui po/i]];
+document.getElementById("cmp").onclick=()=>{
+  const v=document.getElementById("recall").value;
+  const hit=KEYS.filter(k=>k[1].test(v)).length;
+  document.getElementById("cmpout").innerHTML=`<p class="note" style="margin-top:12px">寫到 ${hit} / ${KEYS.length} 個關鍵點</p><ul style="margin:0;padding-left:20px">${KEYS.map(k=>`<li style="color:${k[1].test(v)?"var(--ok)":"var(--bad)"}">${k[1].test(v)?"✓":"✗"} ${esc(k[0])}</li>`).join("")}</ul>`;
+};
+document.getElementById("clr").onclick=()=>{document.getElementById("recall").value="";document.getElementById("cmpout").innerHTML=""};
+
+const VIEWS=["drill","essay","sheet","plan"];
+function route(){
+  const h=location.hash.slice(1),v=VIEWS.includes(h)?h:"drill";
+  VIEWS.forEach(x=>document.getElementById("v-"+x).hidden=x!==v);
+  document.querySelectorAll("#nav a").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+}
+window.addEventListener("hashchange",route);
+
+const now=new Date(),exam=new Date(2026,11,9);
+const days=Math.round((new Date(exam.getFullYear(),exam.getMonth(),exam.getDate())-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
+if(days>=0)document.getElementById("cd").innerHTML=`Final exam Wed 9 Dec · <b>${days===0?"今天":"還有 "+days+" 天"}</b>`;
+
+route();grid();build();initSave();
+}
+</script>
+</body>
+</html>
